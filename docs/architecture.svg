@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="760" height="540" fill="#ffffff"/>
+  <text x="380" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a365d">NiuShop 电商高可用架构</text>
+
+  <!-- 用户 -->
+  <rect x="310" y="50" width="140" height="34" rx="5" fill="#edf2f7" stroke="#4a5568"/>
+  <text x="380" y="72" text-anchor="middle" font-size="12" fill="#2d3748">用户请求（VIP 192.168.8.200）</text>
+  <line x1="380" y1="84" x2="380" y2="106" stroke="#4a5568" marker-end="url(#arrow)"/>
+
+  <!-- Keepalived + Nginx 双机热备 -->
+  <rect x="180" y="108" width="190" height="46" rx="5" fill="#dbeafe" stroke="#2b6cb0"/>
+  <text x="275" y="127" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">lb01 Nginx + Keepalived</text>
+  <text x="275" y="144" text-anchor="middle" font-size="10" fill="#2b6cb0">priority 100 · 非抢占</text>
+  <rect x="390" y="108" width="190" height="46" rx="5" fill="#dbeafe" stroke="#2b6cb0"/>
+  <text x="485" y="127" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">lb02 Nginx + Keepalived</text>
+  <text x="485" y="144" text-anchor="middle" font-size="10" fill="#2b6cb0">priority 90 · VIP 漂移</text>
+  <path d="M 370 131 L 390 131" stroke="#2b6cb0" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="380" y="100" text-anchor="middle" font-size="10" fill="#e53e3e">VRRP 心跳 · check_nginx.sh 检测</text>
+
+  <line x1="275" y1="154" x2="275" y2="176" stroke="#4a5568" marker-end="url(#arrow)"/>
+  <line x1="485" y1="154" x2="485" y2="176" stroke="#4a5568" marker-end="url(#arrow)"/>
+
+  <!-- Web 集群 -->
+  <rect x="180" y="178" width="400" height="40" rx="5" fill="#e6fffa" stroke="#2c7a7b"/>
+  <text x="380" y="203" text-anchor="middle" font-size="12" fill="#234e52">web01 / web02 · NiuShop（upstream_check 主动健康检查剔除异常节点）</text>
+  <line x1="380" y1="218" x2="380" y2="240" stroke="#4a5568" marker-end="url(#arrow)"/>
+
+  <!-- Redis 哨兵 -->
+  <rect x="60" y="242" width="200" height="46" rx="5" fill="#fefcbf" stroke="#b7791f"/>
+  <text x="160" y="261" text-anchor="middle" font-size="12" font-weight="bold" fill="#744210">Redis 哨兵 ×3（26379）</text>
+  <text x="160" y="278" text-anchor="middle" font-size="10" fill="#975a16">1主2从 · quorum=2 · AOF</text>
+  <line x1="230" y1="218" x2="185" y2="240" stroke="#4a5568" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+
+  <!-- Mycat -->
+  <rect x="300" y="242" width="160" height="46" rx="5" fill="#e9d8fd" stroke="#6b46c1"/>
+  <text x="380" y="261" text-anchor="middle" font-size="12" font-weight="bold" fill="#44337a">MyCat2（192.168.8.108）</text>
+  <text x="380" y="278" text-anchor="middle" font-size="10" fill="#553c9a">8066 业务入口 · 读写分离</text>
+  <line x1="380" y1="288" x2="380" y2="316" stroke="#4a5568" marker-end="url(#arrow)"/>
+
+  <!-- MySQL 主从 -->
+  <rect x="280" y="318" width="130" height="46" rx="5" fill="#fed7d7" stroke="#c53030"/>
+  <text x="345" y="337" text-anchor="middle" font-size="12" font-weight="bold" fill="#742a2a">MySQL 主库</text>
+  <text x="345" y="354" text-anchor="middle" font-size="10" fill="#9b2c2c">GTID 复制 · server-id 10</text>
+  <rect x="440" y="318" width="130" height="46" rx="5" fill="#fed7d7" stroke="#c53030"/>
+  <text x="505" y="337" text-anchor="middle" font-size="12" font-weight="bold" fill="#742a2a">MySQL 从库</text>
+  <text x="505" y="354" text-anchor="middle" font-size="10" fill="#9b2c2c">read-only · server-id 20</text>
+  <line x1="410" y1="341" x2="440" y2="341" stroke="#4a5568" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+
+  <!-- Fluentd + MongoDB -->
+  <rect x="560" y="242" width="170" height="46" rx="5" fill="#c6f6d5" stroke="#2f855a"/>
+  <text x="645" y="261" text-anchor="middle" font-size="12" font-weight="bold" fill="#22543d">Fluentd（td-agent）</text>
+  <text x="645" y="278" text-anchor="middle" font-size="10" fill="#276749">采集 Nginx 日志 · buffer 调优</text>
+  <rect x="560" y="318" width="170" height="46" rx="5" fill="#c6f6d5" stroke="#2f855a"/>
+  <text x="645" y="337" text-anchor="middle" font-size="12" font-weight="bold" fill="#22543d">MongoDB（192.168.8.112）</text>
+  <text x="645" y="354" text-anchor="middle" font-size="10" fill="#276749">logs.nginx_access · mongodump 备份</text>
+  <line x1="645" y1="288" x2="645" y2="316" stroke="#4a5568" marker-end="url(#arrow)"/>
+  <path d="M 560 265 L 580 226" stroke="#4a5568" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 监控层 -->
+  <rect x="60" y="410" width="640" height="46" rx="5" fill="#bee3f8" stroke="#2b6cb0"/>
+  <text x="380" y="429" text-anchor="middle" font-size="12" font-weight="bold" fill="#2a4365">Prometheus + Grafana（192.168.8.113）</text>
+  <text x="380" y="447" text-anchor="middle" font-size="10" fill="#2c5282">node-exporter 9100 · mysqld-exporter 9104 · nginx-exporter 9113 · 模板 12708</text>
+  <line x1="160" y1="288" x2="160" y2="408" stroke="#90cdf4" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <line x1="345" y1="364" x2="345" y2="408" stroke="#90cdf4" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <line x1="505" y1="364" x2="505" y2="408" stroke="#90cdf4" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <line x1="645" y1="364" x2="645" y2="408" stroke="#90cdf4" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+</svg>
