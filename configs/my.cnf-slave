@@ -1,0 +1,13 @@
+# MySQL 从库配置（mysql02，192.168.8.107）
+# server-id 必须和主库不同；read_only 必须开（踩过坑：
+# 没开时测试读写分离误连从库写数据，主从直接不一致，重建复制才恢复）。
+# 部署路径：/etc/my.cnf 的 [mysqld] 段
+
+[mysqld]
+log-bin=mysql-bin
+binlog_format=ROW
+gtid_mode=ON
+enforce_gtid_consistency=ON
+server-id=20
+read_only=1
+relay_log=relay-log

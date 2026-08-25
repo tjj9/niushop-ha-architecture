@@ -1,0 +1,36 @@
+# Prometheus 抓取配置（monitor，192.168.8.113）
+# 部署路径：prometheus 安装目录下的 prometheus.yml
+# 三个 exporter 对应端口：node_exporter 9100 / mysqld_exporter 9104 / nginx_exporter 9113
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["192.168.8.113:9090"]
+
+  - job_name: "server"            # 监控机自身的 node_exporter
+    static_configs:
+      - targets: ["192.168.8.113:9100"]
+
+  - job_name: "web01"
+    static_configs:
+      - targets: ["192.168.8.104:9100"]
+
+  - job_name: "web02"
+    static_configs:
+      - targets: ["192.168.8.105:9100"]
+
+  - job_name: "mysql"             # mysqld_exporter，部署在 mysql01
+    static_configs:
+      - targets: ["192.168.8.106:9104"]
+
+  - job_name: "nginx"             # nginx_exporter，部署在 web01
+    static_configs:
+      - targets: ["192.168.8.104:9113"]
+
+# Grafana 侧：数据源指向 http://192.168.8.113:9090，
+# 主机监控模板用的 Grafana Dashboard ID 12708（node_exporter 详细版），
+# MySQL / Nginx 的面板用官方导出器对应的社区模板。

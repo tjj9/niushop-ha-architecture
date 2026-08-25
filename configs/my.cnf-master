@@ -1,0 +1,11 @@
+# MySQL 主库配置（mysql01，192.168.8.106）
+# GTID 复制：从库 CHANGE MASTER 时用 MASTER_AUTO_POSITION=1，
+# 不用手动对 binlog 位点，重建复制关系省事很多。
+# 部署路径：/etc/my.cnf 的 [mysqld] 段
+
+[mysqld]
+log-bin=mysql-bin
+binlog_format=ROW
+gtid_mode=ON
+enforce_gtid_consistency=ON
+server-id=10

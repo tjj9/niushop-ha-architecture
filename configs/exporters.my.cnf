@@ -1,0 +1,8 @@
+# mysqld_exporter 的数据库认证配置
+# 部署路径：mysqld_exporter 目录下的 .my.cnf
+# 账号是 mysql-replication.sql 里建的 mysql_monitor（只需 REPLICATION CLIENT + PROCESS 权限）
+# 启动：nohup /usr/local/mysqld_exporter/mysqld_exporter --config.my-cnf=/usr/local/mysqld_exporter/.my.cnf &
+
+[client]
+user=mysql_monitor
+password=123
